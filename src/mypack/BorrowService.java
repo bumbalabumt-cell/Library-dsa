@@ -13,7 +13,6 @@ public class BorrowService {
         this.bookService = bookService;
     }
 
-    // Dùng khi Người 4 nạp dữ liệu từ CSV
     public void addRecord(BorrowRecord record) {
         if (record == null) return;
         String id = normalizeId(record.getBorrowId());
