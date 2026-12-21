@@ -73,7 +73,6 @@ public class BookService {
     public List<Book> getAll() {
         return byId.inOrder();
     }
-
     public Result<Book> decreaseAvailable(String id) {
         Book b = findById(id);
         if (b == null) {
