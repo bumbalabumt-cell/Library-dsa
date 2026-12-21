@@ -1,4 +1,5 @@
 import java.util.List;
+package mypack;
 
 public class BookService {
     private final AVLTree<String, Book> byId;
@@ -21,10 +22,7 @@ public class BookService {
             return Result.fail("Ma sach da ton tai!");
         }
         byId.insert(b.getBookId(), b);
-
-        if (!byTitle.insert(titleKey(b), b)) {
-            byId.remove(b.getBookId());
-            return Result.fail("Loi chi muc ten sach!");
+        byTitle.insert(titleKey(b), b);
         }
         return Result.ok(b);
     }
