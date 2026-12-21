@@ -1,6 +1,6 @@
-import java.util.*;
 package mypack;
 
+import java.util.*;
 public class Book {
 
     private String bookId;
