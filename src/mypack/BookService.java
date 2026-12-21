@@ -18,17 +18,16 @@ public class BookService {
                 || b.getAvailableQty() > b.getTotalQty()) {
             return Result.fail("So luong khong hop le!");
         }
-        if (byId.find(b.getBookId()) != null) {
+        if (byId.search(b.getBookId()) != null) {
             return Result.fail("Ma sach da ton tai!");
         }
         byId.insert(b.getBookId(), b);
         byTitle.insert(titleKey(b), b);
-        }
         return Result.ok(b);
     }
 
     public Result<Book> updateBook(String id, String newTitle, String newAuthor, int newTotal) {
-        Book b = byId.find(id);
+        Book b = byId.search(id);
         if (b == null) {
             return Result.fail("Khong tim thay sach!");
         }
@@ -40,7 +39,7 @@ public class BookService {
             return Result.fail("Tong so sach nho hon so sach dang duoc muon!");
         }
         if (!b.getTitle().equals(newTitle)) {
-            byTitle.remove(titleKey(b));
+            byTitle.delete(titleKey(b));
             b.setTitle(newTitle);
             byTitle.insert(titleKey(b), b);
         }
@@ -58,14 +57,14 @@ public class BookService {
         if (b.getAvailableQty() != b.getTotalQty()) {
             return Result.fail("Sach dang duoc muon!");
         }
-        byTitle.remove(titleKey(b));
-        byId.remove(id);
+        byTitle.delete(titleKey(b));
+        byId.delete(id);
         return Result.ok(null);
     }
 
     // tim theo id
     public Book findById(String id) {
-        return byId.find(id);
+        return byId.search(id);
     }
 
     // lay het danh sach cac sach
@@ -103,7 +102,7 @@ public class BookService {
             return getAll();
         }
         String lo = p, hi = p + '\uffff';
-        return byTitle.rangeQuery(lo, hi);
+        return byTitle.rangeSearch(lo, hi);
     }
 
     // ham phu
