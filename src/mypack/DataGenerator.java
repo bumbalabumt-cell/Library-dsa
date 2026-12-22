@@ -46,12 +46,12 @@ public class DataGenerator {
         return items[rnd.nextInt(items.length)];
     }
 
+    // Cung seed thi cung du lieu, de moi nguoi do tren cung mot bo sach.
     public static List<Book> generate(int count, long seed) {
         Random rnd = new Random(seed);
-        IdGenerator.resetBook(1);
         List<Book> books = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
-            String id = IdGenerator.nextBookId();
+            String id = IdGenerator.formatBookId(i + 1);
             String title = pick(rnd, TITLE_PREFIXES) + " " + pick(rnd, SUBJECTS)
                     + " tập " + (1 + rnd.nextInt(50));
             String author = pick(rnd, LAST_NAMES) + " " + pick(rnd, MIDDLE_NAMES)
