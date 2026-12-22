@@ -8,19 +8,13 @@ import java.util.List;
 public class BorrowService {
     private final MyHashMap<String, BorrowRecord> recordsById = new MyHashMap<>();
     private final BookService bookService;
-
-    public BorrowService(BookService bookService) {
-        this.bookService = bookService;
-    }
-    private final BookService bookService;
     private final ReaderService readerService;
-    
+
     public BorrowService(BookService bookService, ReaderService readerService) {
         this.bookService = bookService;
-        this.readerService = readerService
+        this.readerService = readerService;
     }
-
-    // Dùng khi Người 4 nạp dữ liệu từ CSV
+    
     public void addRecord(BorrowRecord record) {
         if (record == null) return;
         String id = normalizeId(record.getBorrowId());
@@ -41,10 +35,10 @@ public class BorrowService {
             return Result.fail("Khong tim thay sach ma " + bId + "!");
         }
         if (book.getAvailableQty() <= 0) {
-            if (!readerService.canBorrow(rId)) {
-                return Result.fail(readerService.getLastError());
-            }
             return Result.fail("Sach da het ban co san!");
+        }
+        if (!readerService.canBorrow(rId)) {
+            return Result.fail(readerService.getLastError());
         }
 
         Result<Book> decRes = bookService.decreaseAvailable(bId);
@@ -127,13 +121,12 @@ public class BorrowService {
     }
 
     public List<BorrowRecord> getAll() {
-    List<BorrowRecord> result = new ArrayList<>();
-    for (BorrowRecord r : recordsById.values()) {
-        result.add(r);
+        List<BorrowRecord> result = new ArrayList<>();
+        for (BorrowRecord r : recordsById.values()) {
+            result.add(r);
+        }
+        return result;
     }
-    return result;
-}
-    
 
     public List<BorrowRecord> findByReader(String readerId) {
         String rId = normalizeId(readerId);
