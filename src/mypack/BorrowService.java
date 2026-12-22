@@ -41,6 +41,9 @@ public class BorrowService {
             return Result.fail("Khong tim thay sach ma " + bId + "!");
         }
         if (book.getAvailableQty() <= 0) {
+            if (!readerService.canBorrow(rId)) {
+                return Result.fail(readerService.getLastError());
+            }
             return Result.fail("Sach da het ban co san!");
         }
 
@@ -60,6 +63,7 @@ public class BorrowService {
                 borrowId, rId, bId, today, dueDate, null, BorrowStatus.BORROWING
         );
         recordsById.put(borrowId, record);
+        readerService.increaseBorrowing(rId);
         return Result.ok(record);
     }
 
@@ -84,11 +88,12 @@ public class BorrowService {
 
         record.setReturnDate(today);
         record.setStatus(BorrowStatus.RETURNED);
+        readerService.decreaseBorrowing(record.getReaderId());
 
         long overdueDays = ChronoUnit.DAYS.between(record.getDueDate(), today);
         if (overdueDays > 0) {
             long fine = overdueDays * Config.FINE_PER_DAY;
-            // TODO: gọi readerService.addFine(record.getReaderId(), fine) khi có ReaderService
+            readerService.addFine(record.getReaderId(), (int) fine);
         }
 
         return Result.ok(record);
