@@ -1,7 +1,8 @@
+package mypack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-package mypack;
+
 
 public class MyHashMap<K, V> {
 
