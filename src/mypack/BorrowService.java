@@ -114,6 +114,15 @@ public class BorrowService {
         return (id == null) ? null : recordsById.get(id);
     }
 
+    public List<BorrowRecord> getAll() {
+    List<BorrowRecord> result = new ArrayList<>();
+    for (BorrowRecord r : recordsById.values()) {
+        result.add(r);
+    }
+    return result;
+}
+    
+
     public List<BorrowRecord> findByReader(String readerId) {
         String rId = normalizeId(readerId);
         List<BorrowRecord> result = new ArrayList<>();
