@@ -1,21 +1,21 @@
-bookId	title	author	category	year	totalQty	availableQty
-B001	Lập trình Java cơ bản	Nguyễn Văn An	Công nghệ thông tin	2020	5	3
-B002	Cấu trúc dữ liệu và giải thuật	Trần Thị Bình	Công nghệ thông tin	2019	4	4
-B003	Mạng máy tính	Lê Hoàng Cường	Công nghệ thông tin	2018	3	2
-B004	Cơ sở dữ liệu	Phạm Minh Đức	Công nghệ thông tin	2021	4	4
-B005	Hệ điều hành	Vũ Thị Hà	Công nghệ thông tin	2017	2	2
-B006	Toán rời rạc	Đặng Quốc Huy	Toán học	2016	3	3
-B007	Giải tích 1	Ngô Thanh Hương	Toán học	2015	6	6
-B008	Đại số tuyến tính	Bùi Văn Khoa	Toán học	2018	4	4
-B009	Xác suất thống kê	Hoàng Thị Lan	Toán học	2019	3	3
-B010	Vật lý đại cương	Đỗ Văn Long	Khoa học tự nhiên	2014	5	5
-B011	Hóa học đại cương	Lý Thị Mai	Khoa học tự nhiên	2013	2	2
-B012	Dế Mèn phiêu lưu ký	Tô Hoài	Văn học	1941	4	4
-B013	Truyện Kiều	Nguyễn Du	Văn học	1820	3	3
-B014	Số đỏ	Vũ Trọng Phụng	Văn học	1936	2	2
-B015	Tắt đèn	Ngô Tất Tố	Văn học	1939	2	2
-B016	Việt Nam sử lược	Trần Trọng Kim	Lịch sử	1920	3	3
-B017	Kinh tế vi mô	Nguyễn Hữu Nam	Kinh tế	2020	4	4
-B018	Marketing căn bản	Phan Thị Oanh	Kinh tế	2022	3	3
-B019	Clean Code, bản tiếng Việt	Robert C. Martin	Công nghệ thông tin	2008	2	2
-B020	Tiếng Anh giao tiếp	Lê Thu Phương	Ngoại ngữ	2021	5	5
+bookId,title,author,category,year,totalQty,availableQty
+B001,Lập trình Java cơ bản,Nguyễn Văn An,Công nghệ thông tin,2020,5,3
+B002,Cấu trúc dữ liệu và giải thuật,Trần Thị Bình,Công nghệ thông tin,2019,4,4
+B003,Mạng máy tính,Lê Hoàng Cường,Công nghệ thông tin,2018,3,2
+B004,Cơ sở dữ liệu,Phạm Minh Đức,Công nghệ thông tin,2021,4,4
+B005,Hệ điều hành,Vũ Thị Hà,Công nghệ thông tin,2017,2,2
+B006,Toán rời rạc,Đặng Quốc Huy,Toán học,2016,3,3
+B007,Giải tích 1,Ngô Thanh Hương,Toán học,2015,6,6
+B008,Đại số tuyến tính,Bùi Văn Khoa,Toán học,2018,4,4
+B009,Xác suất thống kê,Hoàng Thị Lan,Toán học,2019,3,3
+B010,Vật lý đại cương,Đỗ Văn Long,Khoa học tự nhiên,2014,5,5
+B011,Hóa học đại cương,Lý Thị Mai,Khoa học tự nhiên,2013,2,2
+B012,Dế Mèn phiêu lưu ký,Tô Hoài,Văn học,1941,4,4
+B013,Truyện Kiều,Nguyễn Du,Văn học,1820,3,3
+B014,Số đỏ,Vũ Trọng Phụng,Văn học,1936,2,2
+B015,Tắt đèn,Ngô Tất Tố,Văn học,1939,2,2
+B016,Việt Nam sử lược,Trần Trọng Kim,Lịch sử,1920,3,3
+B017,Kinh tế vi mô,Nguyễn Hữu Nam,Kinh tế,2020,4,4
+B018,Marketing căn bản,Phan Thị Oanh,Kinh tế,2022,3,3
+B019,"Clean Code, bản tiếng Việt",Robert C. Martin,Công nghệ thông tin,2008,2,2
+B020,Tiếng Anh giao tiếp,Lê Thu Phương,Ngoại ngữ,2021,5,5
