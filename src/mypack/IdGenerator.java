@@ -19,6 +19,12 @@ public final class IdGenerator {
         return format(BOOK_PREFIX, nextBook++);
     }
 
+    // Dinh dang ma sach tu so thu tu ma khong dung toi bo dem
+    // (DataGenerator va do thoi gian dung ham nay de khong lam lech bo dem dang chay)
+    public static String formatBookId(int n) {
+        return format(BOOK_PREFIX, n);
+    }
+
     public static String nextReaderId() {
         return format(READER_PREFIX, nextReader++);
     }
