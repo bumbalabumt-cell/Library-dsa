@@ -42,9 +42,6 @@ public class StatsService {
 
     public List<BookStat> top10Books() {
         MyHashMap<String, Integer> counts = borrowService.countBorrowsByBook();
-
-        // "Nho nhat" = it luot muon nhat; bang nhau thi ma lon hon bi coi la nho hon,
-        // nen bi loai truoc khi dong vuot qua 10 phan tu.
         Comparator<BookStat> weakerFirst = (a, b) -> {
             int c = Integer.compare(a.borrowCount, b.borrowCount);
             if (c != 0) {
