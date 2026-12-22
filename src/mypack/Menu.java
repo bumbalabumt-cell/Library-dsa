@@ -407,8 +407,6 @@ public class Menu {
         }
     }
 
-    // So sanh tim theo ma: cay AVL (O(log n)) voi tim tuan tu (O(n)) tren 100 000 sach.
-    // Dung du lieu sinh trong bo nho, khong dong vao du lieu thu vien dang chay.
     private void benchmark() {
         final int n = 100_000;
         final int queries = 1000;
@@ -505,7 +503,6 @@ public class Menu {
         }
     }
 
-    // De trong thi giu gia tri hien tai
     private String askKeep(String label, String current) {
         String s = ask(label + " [" + current + "]: ");
         if (s == null) {
