@@ -12,6 +12,13 @@ public class BorrowService {
     public BorrowService(BookService bookService) {
         this.bookService = bookService;
     }
+    private final BookService bookService;
+    private final ReaderService readerService;
+    
+    public BorrowService(BookService bookService, ReaderService readerService) {
+        this.bookService = bookService;
+        this.readerService = readerService
+    }
 
     // Dùng khi Người 4 nạp dữ liệu từ CSV
     public void addRecord(BorrowRecord record) {
