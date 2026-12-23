@@ -1,108 +1,112 @@
 package mypack;
 
 import java.util.Comparator;
-import java.util.PriorityQueue;
-import java.util.Random;
+import java.util.Objects;
 
-public class MinHeapTest {
-    private static final int OPS = 100_000;
+public class MinHeap<T> {
+    private static final int DEFAULT_CAPACITY = 16;
 
-    public static void main(String[] args) {
-        boolean ok = true;
-        ok &= runInts("so nguyen, nho nhat truoc", Comparator.naturalOrder(), 1);
-        ok &= runInts("so nguyen, lon nhat truoc", Comparator.reverseOrder(), 2);
-        ok &= runInts("nhieu gia tri trung (0..9)", Comparator.naturalOrder(), 3, 10);
-        ok &= runStrings();
-        ok &= runEmpty();
-        System.out.println(ok ? "TAT CA DEU DUNG" : "CO LOI");
-        if (!ok) {
-            System.exit(1);
+    private Object[] data;
+    private int size;
+    private final Comparator<? super T> comparator;
+
+    public MinHeap(Comparator<? super T> comparator) {
+        this.comparator = Objects.requireNonNull(comparator, "comparator");
+        this.data = new Object[DEFAULT_CAPACITY];
+        this.size = 0;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    @SuppressWarnings("unchecked")
+    public T peek() {
+        return size == 0 ? null : (T) data[0];
+    }
+
+    public void push(T item) {
+        Objects.requireNonNull(item, "item");
+        if (size == data.length) {
+            grow();
         }
+        data[size] = item;
+        siftUp(size);
+        size++;
     }
 
-    private static boolean runInts(String name, Comparator<Integer> cmp, long seed) {
-        return runInts(name, cmp, seed, 1_000_000);
+    @SuppressWarnings("unchecked")
+    public T pop() {
+        if (size == 0) {
+            return null;
+        }
+        T top = (T) data[0];
+        size--;
+        data[0] = data[size];
+        data[size] = null;
+        if (size > 0) {
+            siftDown(0);
+        }
+        return top;
     }
 
-    private static boolean runInts(String name, Comparator<Integer> cmp, long seed, int bound) {
-        Random rnd = new Random(seed);
-        MinHeap<Integer> heap = new MinHeap<>(cmp);
-        PriorityQueue<Integer> pq = new PriorityQueue<>(cmp);
+    public void clear() {
+        for (int i = 0; i < size; i++) {
+            data[i] = null;
+        }
+        size = 0;
+    }
 
-        for (int i = 0; i < OPS; i++) {
-            if (rnd.nextInt(100) < 60) {
-                int v = rnd.nextInt(bound);
-                heap.push(v);
-                pq.add(v);
-            } else {
-                Integer a = heap.pop();
-                Integer b = pq.poll();
-                if (!same(a, b)) {
-                    return fail(name, "pop khac nhau o buoc " + i + ": " + a + " vs " + b);
-                }
+    @SuppressWarnings("unchecked")
+    private int compare(int i, int j) {
+        return comparator.compare((T) data[i], (T) data[j]);
+    }
+
+    private void swap(int i, int j) {
+        Object tmp = data[i];
+        data[i] = data[j];
+        data[j] = tmp;
+    }
+
+    private void siftUp(int index) {
+        int i = index;
+        while (i > 0) {
+            int parent = (i - 1) / 2;
+            if (compare(i, parent) >= 0) {
+                break;
             }
-            if (heap.size() != pq.size() || !same(heap.peek(), pq.peek())) {
-                return fail(name, "size/peek khac nhau o buoc " + i);
-            }
+            swap(i, parent);
+            i = parent;
         }
-        while (!pq.isEmpty()) {
-            if (!same(heap.pop(), pq.poll())) {
-                return fail(name, "khi rut can dong");
-            }
-        }
-        if (!heap.isEmpty() || heap.pop() != null) {
-            return fail(name, "dong khong rong sau khi rut can");
-        }
-        System.out.println("OK: " + name);
-        return true;
     }
 
-    private static boolean runStrings() {
-        String name = "chuoi theo do dai";
-        Random rnd = new Random(4);
-        Comparator<String> cmp = Comparator.comparingInt(String::length);
-        MinHeap<String> heap = new MinHeap<>(cmp);
-        PriorityQueue<String> pq = new PriorityQueue<>(cmp);
-
-        for (int i = 0; i < OPS; i++) {
-            if (rnd.nextInt(100) < 55) {
-                StringBuilder sb = new StringBuilder();
-                int len = 1 + rnd.nextInt(30);
-                for (int k = 0; k < len; k++) {
-                    sb.append((char) ('a' + rnd.nextInt(26)));
-                }
-                heap.push(sb.toString());
-                pq.add(sb.toString());
-            } else {
-                String a = heap.pop();
-                String b = pq.poll();
-                if ((a == null) != (b == null) || (a != null && a.length() != b.length())) {
-                    return fail(name, "pop khac nhau o buoc " + i);
-                }
+    private void siftDown(int index) {
+        int i = index;
+        while (true) {
+            int left = 2 * i + 1;
+            int right = left + 1;
+            int smallest = i;
+            if (left < size && compare(left, smallest) < 0) {
+                smallest = left;
             }
-            if (heap.size() != pq.size()) {
-                return fail(name, "size khac nhau o buoc " + i);
+            if (right < size && compare(right, smallest) < 0) {
+                smallest = right;
             }
+            if (smallest == i) {
+                break;
+            }
+            swap(i, smallest);
+            i = smallest;
         }
-        System.out.println("OK: " + name);
-        return true;
     }
 
-    private static boolean runEmpty() {
-        MinHeap<Integer> heap = new MinHeap<>(Comparator.naturalOrder());
-        if (heap.peek() != null || heap.pop() != null || !heap.isEmpty() || heap.size() != 0) {
-            return fail("dong rong", "peek/pop tren dong rong phai tra ve null");
-        }
-        System.out.println("OK: dong rong");
-        return true;
-    }
-
-    private static boolean same(Integer a, Integer b) {
-        return a == null ? b == null : a.equals(b);
-    }
-
-    private static boolean fail(String name, String msg) {
-        System.out.println("LOI [" + name + "]: " + msg);
-        return false;
+    private void grow() {
+        Object[] bigger = new Object[data.length * 2];
+        System.arraycopy(data, 0, bigger, 0, size);
+        data = bigger;
     }
 }
