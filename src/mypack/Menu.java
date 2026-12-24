@@ -6,7 +6,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Random;
 import java.util.Scanner;
 
 public class Menu {
@@ -47,18 +46,12 @@ public class Menu {
                 case "4": findBookById(); break;
                 case "5": searchBooksByTitle(); break;
                 case "6": listBooks(); break;
-                case "7": addReader(); break;
-                case "8": editReader(); break;
-                case "9": deleteReader(); break;
-                case "10": listReaders(); break;
-                case "11": payFine(); break;
-                case "12": borrowBook(); break;
-                case "13": returnBook(); break;
-                case "14": listBorrowing(); break;
-                case "15": listOverdue(); break;
-                case "16": showTop10(); break;
-                case "17": benchmark(); break;
-                case "18": saveAll(); break;
+                case "7": borrowBook(); break;
+                case "8": returnBook(); break;
+                case "9": listBorrowing(); break;
+                case "10": listOverdue(); break;
+                case "11": showTop10(); break;
+                case "12": saveAll(); break;
                 case "0": running = false; break;
                 default: System.out.println("Lua chon khong hop le!");
             }
@@ -77,22 +70,15 @@ public class Menu {
         System.out.println(" 4. Tim sach theo ma");
         System.out.println(" 5. Tim sach theo ten (bat dau bang)");
         System.out.println(" 6. Danh sach sach");
-        System.out.println("-- DOC GIA --");
-        System.out.println(" 7. Them doc gia");
-        System.out.println(" 8. Sua doc gia");
-        System.out.println(" 9. Xoa doc gia");
-        System.out.println("10. Danh sach doc gia");
-        System.out.println("11. Thanh toan tien phat");
         System.out.println("-- MUON / TRA --");
-        System.out.println("12. Muon sach");
-        System.out.println("13. Tra sach");
-        System.out.println("14. Sach dang duoc muon");
-        System.out.println("15. Sach qua han");
+        System.out.println(" 7. Muon sach");
+        System.out.println(" 8. Tra sach");
+        System.out.println(" 9. Sach dang duoc muon");
+        System.out.println("10. Sach qua han");
         System.out.println("-- THONG KE --");
-        System.out.println("16. Top 10 sach muon nhieu nhat");
-        System.out.println("17. So sanh thoi gian AVL va tim tuan tu (100 000 sach)");
+        System.out.println("11. Top 10 sach muon nhieu nhat");
         System.out.println("-- HE THONG --");
-        System.out.println("18. Luu du lieu");
+        System.out.println("12. Luu du lieu");
         System.out.println(" 0. Luu va thoat");
     }
 
@@ -405,70 +391,6 @@ public class Menu {
         for (int i = 0; i < top.size(); i++) {
             System.out.println((i + 1) + ". " + top.get(i));
         }
-    }
-
-    private void benchmark() {
-        final int n = 100_000;
-        final int queries = 1000;
-
-        System.out.println("Dang sinh " + n + " sach ngau nhien...");
-        List<Book> books = DataGenerator.generate(n, 42L);
-
-        AVLTree<String, Book> tree = new AVLTree<>();
-        long t0 = System.nanoTime();
-        for (Book b : books) {
-            tree.insert(b.getBookId(), b);
-        }
-        long buildMs = (System.nanoTime() - t0) / 1_000_000;
-        System.out.println("Dung cay AVL: " + buildMs + " ms, chieu cao " + tree.height());
-
-        Random rnd = new Random(1);
-        String[] ids = new String[queries];
-        for (int i = 0; i < queries; i++) {
-            ids[i] = books.get(rnd.nextInt(n)).getBookId();
-        }
-
-        // Chay nong de JIT on dinh truoc khi do
-        for (int i = 0; i < 100; i++) {
-            tree.search(ids[i]);
-        }
-        for (int i = 0; i < 10; i++) {
-            sequentialSearch(books, ids[i]);
-        }
-
-        int foundAvl = 0;
-        t0 = System.nanoTime();
-        for (String id : ids) {
-            if (tree.search(id) != null) {
-                foundAvl++;
-            }
-        }
-        long avlNs = System.nanoTime() - t0;
-
-        int foundSeq = 0;
-        t0 = System.nanoTime();
-        for (String id : ids) {
-            if (sequentialSearch(books, id) != null) {
-                foundSeq++;
-            }
-        }
-        long seqNs = System.nanoTime() - t0;
-
-        System.out.println("Tim " + queries + " ma sach ngau nhien trong " + n + " sach:");
-        System.out.printf("  AVL     : %8.2f ms tong, %8.2f us/lan (tim thay %d)%n",
-                avlNs / 1e6, avlNs / 1e3 / queries, foundAvl);
-        System.out.printf("  Tuan tu : %8.2f ms tong, %8.2f us/lan (tim thay %d)%n",
-                seqNs / 1e6, seqNs / 1e3 / queries, foundSeq);
-        System.out.printf("  AVL nhanh hon khoang %.0f lan%n", (double) seqNs / Math.max(1, avlNs));
-    }
-
-    private Book sequentialSearch(List<Book> books, String id) {
-        for (Book b : books) {
-            if (b.getBookId().equals(id)) {
-                return b;
-            }
-        }
-        return null;
     }
 
     // NHAP LIEU
