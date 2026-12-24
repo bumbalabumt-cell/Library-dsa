@@ -3,7 +3,7 @@ package mypack;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
-import java.io.UnsupportedEncodingException;
+import java.io.UnsupportedEncodingException; 
 
 public class Main {
     private static void enableUtf8Console() {
