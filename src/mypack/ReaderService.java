@@ -26,7 +26,6 @@ public class ReaderService {
         return lastError;
     }
 
-    // Tao ban sao de bao ve du lieu trong bang bam
     private Reader copy(Reader reader) {
         return new Reader(reader.getReaderId(), reader.getFullName(),
                 reader.getPhone(), reader.getRegisterDate(),
