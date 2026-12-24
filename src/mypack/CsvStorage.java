@@ -21,9 +21,9 @@ public final class CsvStorage {
     }
 
     public static final String DATA_DIR = "data";
-    public static final String BOOKS_FILE = DATA_DIR + "/books.csv";
-    public static final String READERS_FILE = DATA_DIR + "/readers.csv";
-    public static final String BORROWS_FILE = DATA_DIR + "/borrows.csv";
+    public static final String BOOKS_FILE = DATA_DIR + "/Books.csv";
+    public static final String READERS_FILE = DATA_DIR + "/Readers.csv";
+    public static final String BORROWS_FILE = DATA_DIR + "/Borrows.csv";
 
     private static final String BOOK_HEADER =
             "bookId,title,author,category,year,totalQty,availableQty";
