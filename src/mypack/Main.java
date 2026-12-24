@@ -13,7 +13,6 @@ public class Main {
         try {
             new ProcessBuilder("cmd", "/c", "chcp 65001 >nul").inheritIO().start().waitFor();
         } catch (Exception e) {
-            // Bo qua: chuong trinh van chay, chi co the hien thi sai dau
         }
     }
 
